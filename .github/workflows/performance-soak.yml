@@ -1,0 +1,36 @@
+name: Performance Soak
+
+on:
+  schedule:
+    - cron: "0 2 * * 0"
+  workflow_dispatch:
+
+jobs:
+  soak:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          npm ci
+          python -m venv .venv
+          .venv/bin/pip install --upgrade pip
+          .venv/bin/pip install -e ".[dev]"
+
+      - name: Run soak benchmark
+        run: .venv/bin/python scripts/perf_soak.py --iterations 2000 --output dist/perf-soak-results.json
+
+      - name: Upload soak report
+        uses: actions/upload-artifact@v4
+        with:
+          name: perf-soak-results
+          path: dist/perf-soak-results.json

@@ -1,0 +1,36 @@
+{
+  "name": "abir-ephemeral-vault",
+  "version": "0.1.0",
+  "description": "Self-destructing financial data vault with quantum-ready crypto architecture",
+  "main": "src/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test tests",
+    "start": "node src/index.js",
+    "example": "node examples/basic-usage.js",
+    "release:manifest": ".venv/bin/python scripts/release_hardening.py generate",
+    "release:verify": ".venv/bin/python scripts/release_hardening.py verify",
+    "release:sbom": ".venv/bin/python scripts/release_hardening.py sbom",
+    "conformance:test": ".venv/bin/python scripts/conformance_runner.py",
+    "security:audit": ".venv/bin/python scripts/dependency_audit.py all",
+    "lockfile:audit": ".venv/bin/python scripts/dependency_audit.py lockfiles",
+    "deterministic:verify": ".venv/bin/python scripts/deterministic_verify.py",
+    "perf:soak": ".venv/bin/python scripts/perf_soak.py --iterations 1000"
+  },
+  "keywords": [
+    "ephemeral",
+    "vault",
+    "cryptography",
+    "pqc",
+    "finance",
+    "security"
+  ],
+  "author": "Abir Maheshwari",
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  },
+  "dependencies": {
+    "@noble/post-quantum": "^0.6.1"
+  }
+}

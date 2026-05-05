@@ -1,0 +1,31 @@
+[package]
+name = "abir-ephemeral-vault"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+description = "Self-destructing financial data vault — time-based cryptographic decay, auto-burn, use-once payloads"
+license = "MIT"
+
+[lib]
+name = "abir_ephemeral_vault"
+path = "rust/src/lib.rs"
+
+[[bin]]
+name = "abir-vault-cli"
+path = "rust/src/main.rs"
+
+[dependencies]
+aes-gcm    = "0.10"
+sha2       = "0.10"
+rand       = "0.10"
+hex        = "0.4"
+serde      = { version = "1", features = ["derive"] }
+serde_json = "1"
+uuid       = { version = "1", features = ["v4"] }
+pqcrypto-mlkem = "0.1.1"
+pqcrypto-mldsa = "0.1.2"
+pqcrypto-traits = "0.3"
+x25519-dalek = { version = "2", features = ["static_secrets"] }
+
+[dev-dependencies]
+# nothing extra — all tests use std

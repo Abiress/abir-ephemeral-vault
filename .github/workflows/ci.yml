@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+
+      - name: Install JS dependencies
+        run: npm ci
+
+      - name: Install Python dependencies
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install --upgrade pip
+          .venv/bin/pip install -e ".[dev]"
+          .venv/bin/pip install pip-audit
+
+      - name: Install cargo-audit
+        run: cargo install cargo-audit --locked
+
+      - name: JavaScript tests
+        run: npm test
+
+      - name: Python tests
+        run: .venv/bin/pytest tests/test_vault.py -q
+
+      - name: Rust tests
+        run: cargo test -q
+
+      - name: Go tests
+        run: cd sdk/go && go test ./...
+
+      - name: Conformance checks
+        run: npm run conformance:test
+
+      - name: Dependency and lockfile audit
+        run: npm run security:audit
+
+      - name: Deterministic release verification
+        run: npm run deterministic:verify
+
+      - name: Performance and soak tests
+        run: .venv/bin/python scripts/perf_soak.py --iterations 500
+
+      - name: Build artifacts
+        run: npm run build

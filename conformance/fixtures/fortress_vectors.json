@@ -1,0 +1,19 @@
+{
+  "schema": "abir-fortress-vectors/v1",
+  "vectors": [
+    {
+      "id": "fin-basic-1",
+      "tenant_id": "tenant-conformance-1",
+      "payload": {"account": "1234", "amount": 500, "currency": "USD"},
+      "ttl_seconds": 60,
+      "one_time_read": true
+    },
+    {
+      "id": "fin-basic-2",
+      "tenant_id": "tenant-conformance-2",
+      "payload": {"account": "9999", "amount": 42, "currency": "INR"},
+      "ttl_seconds": 120,
+      "one_time_read": false
+    }
+  ]
+}
