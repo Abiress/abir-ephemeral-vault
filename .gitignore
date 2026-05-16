@@ -1,36 +1,10 @@
-# --- Node ---
-node_modules/
-dist/
-coverage/
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# --- Python ---
-.venv/
-__pycache__/
-**/__pycache__/
-*.pyc
-*.pyo
-*.pyd
-.pytest_cache/
-abir_ephemeral_vault.egg-info/
-*.egg-info/
-
-# --- Rust ---
-target/
-
-# --- General ---
-.env
-.env.*
+```
+# Go-specific ignores
+*.mod
+*.sum
+vendor/
+bin/
+*.test
+*.prof
 .DS_Store
-*.log
-*.swp
-*.swo
-*~
-
-# --- Release artefacts (generated, not committed) ---
-dist/perf-soak-results.json
-dist/manifest.json
-dist/manifest.json.sha256
-dist/*.sbom.json
+```
